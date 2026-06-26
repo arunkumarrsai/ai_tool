@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <form action="welcome" method="POST">
+        {% csrf_token %}
+        <fieldset>
+            <legend>CREATE ACCOUNT</legend>
+
+            <label for="">Email :</label>
+            <input type="email" name="Email" placeholder="Enter your Email"><br><br>
+
+            <label for="">User Name :</label>
+            <input type="text" name="UserName" placeholder="Enter your User Name"><br><br>
+
+            <label for="">Mobile Number :</label>
+            <input type="number" name="Mobile" placeholder="Enter your Mobile Number"><br><br>
+
+            <label for="">Password :</label>
+            <input type="password" name="Password" placeholder="Enter your Password"><br><br>
+
+            <label for="">Confirm Password :</label>
+            <input type="password" name="ConfirmPassword" placeholder="Enter your Password"><br><br>
+
+            <input type="submit" value="Create Account"><br><br>
+            <a href="./index">Go to Login</a>
+        </fieldset>
+    </form>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body style="max-width: 600px; margin:50px auto; font-family: Arial;">
+
+    <h1>WELCOME {{ username }}</h1>
+    <p>{{ id }}</p>
+    <hr>
+
+    <form action="/generate/" method="POST">
+        {% csrf_token %}
+
+        
+
+        <div style="background:#f4f4f4;padding: 10px;white-space: pre-wrap;">
+            {% for item in history %}
+                <b>You:</b> {{ item.question }}<br>
+                <b>AI:</b> {{ item.answer }}<br><br><hr><br>
+            {% endfor %}
+            <p style="color:red">{{ error }}</p>
+        </div>
+
+        <a href="/">Try Again</a>
+
+
+        <fieldset>
+            <input type="text" name="topic" id="text" placeholder="Enter Something..." required style="width: 100%; padding: 5px;">
+            <button type="submit" style="margin-top: 10px;padding: 10px 20px;">💙</button>
+
+        </fieldset>
+    </form>
+    
+</body>
+</html>
